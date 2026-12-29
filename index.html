@@ -139,6 +139,7 @@ h1{font:400 clamp(44px,6vw,112px)/1 'Bruno Ace SC',Audiowide,sans-serif;white-sp
 <script>
 (function () {
   'use strict';
+  if (location.hash) history.replaceState(null, '', location.pathname);
   var KEY = 'so-lang', btn = document.getElementById('lang'), root = document.documentElement;
   function saved() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function apply(lang) {
