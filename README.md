@@ -23,7 +23,7 @@ served by GitHub Pages from the `main` branch.
 
 English is the default and the language of all metadata. Turkish is applied
 client-side from `data-tr` attributes; visitors can switch with the
-`Türkçe` / `English` control at the bottom and the choice is remembered in `localStorage`.
+`EN` / `TR` control at the top right and the choice is remembered in `localStorage`.
 
 ## Local preview
 
