@@ -71,6 +71,12 @@ h2{margin:0;font:600 clamp(15px,min(1.2vw,2.1vh),22px)/1.3 Madefor,Arial,sans-se
 h2{border-bottom:1px solid #242424}.list li:first-child>a{border-top:0}
 @media(min-width:601px){section:first-child li:nth-child(5)>a{border-top:0}section:first-child .list{position:relative}section:first-child .list::before{content:'';position:absolute;left:50%;top:clamp(6px,1vh,14px);bottom:clamp(6px,1vh,14px);border-left:1px solid #242424}}
 @media(min-width:601px) and (max-width:1250px){section:last-child li:nth-child(4)>a{border-top:0}}
+@media(min-width:1251px) and (min-aspect-ratio:2/1){
+.groups{max-width:max(720px,min(130vh,95.6vw - 108vh))}
+.list b{font-size:clamp(14px,2.05vh,30px)}.list span{font-size:clamp(13px,1.85vh,26px)}h2{font-size:clamp(15px,2.2vh,30px)}
+.icons{top:calc(clamp(4px,.95vh,14px) + .6*clamp(14px,2.05vh,30px))}.icons svg{width:clamp(17px,2.1vh,30px);height:clamp(17px,2.1vh,30px)}.list .icons a{width:clamp(28px,2.7vh,38px)}
+h1{font-size:clamp(54px,11.5vh,170px)}.lead{font-size:clamp(17px,2.6vh,36px)}
+}
 @media(max-height:760px) and (min-width:801px){h1{font-size:min(6vw,62px)}.brand-mark{width:50px}}
 @media(max-height:690px) and (min-width:801px){.text{padding-block:14px 66px;gap:5px}.brand-mark{width:44px}h1{font-size:54px}.list a{padding:3px 0}}
 @media(max-width:800px),(max-aspect-ratio:1/1){
