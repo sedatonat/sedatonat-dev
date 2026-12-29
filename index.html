@@ -46,7 +46,9 @@ h1{font:400 clamp(44px,6vw,112px)/1 'Bruno Ace SC',Audiowide,sans-serif;white-sp
 .page{position:relative;isolation:isolate;overflow:hidden;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) 40vw}
 .text{position:relative;z-index:1;padding:clamp(18px,3.6vh,48px) 0 max(66px,10.5vh) 4.4vw;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(8px,1.8vh,24px)}
 .lead{font-size:clamp(17px,1.35vw,26px);font-weight:600}
-.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;align-items:start}
+.groups{display:grid;gap:0 24px;align-items:start}
+.groups{grid-template-columns:repeat(3,minmax(0,1fr))}section:first-child{grid-column:span 2}
+section:first-child .list{display:grid;grid-template:repeat(4,auto)/repeat(2,minmax(0,1fr));grid-auto-flow:column;gap:0 24px}
 h2{margin:0;font:600 clamp(15px,1.2vw,22px)/1.3 Madefor,Arial,sans-serif;padding-bottom:clamp(4px,.9vh,12px)}
 .list a{display:block;padding:clamp(4px,.95vh,14px) 0;border-top:1px solid #242424}
 .list b{display:block;font:400 clamp(14px,1.09vw,22px)/1.2 Audiowide,sans-serif;overflow-wrap:anywhere}
@@ -65,7 +67,10 @@ h2{margin:0;font:600 clamp(15px,1.2vw,22px)/1.3 Madefor,Arial,sans-serif;padding
 .kose a:hover{background:rgba(127,129,140,.28)}
 .dil{display:flex;margin-left:14px}.kose .dil button{height:34px;min-width:40px}.dil [aria-pressed=true]{background:rgba(127,129,140,.28)}
 .portrait img{position:absolute;right:0;bottom:0;width:47vw;height:88vh;object-fit:contain;object-position:100% 100%}
-@media(max-width:1250px){.groups{grid-template:auto 1fr/repeat(2,minmax(0,1fr))}section:first-child{grid-row:span 2}section:last-child{grid-column:2;margin-top:clamp(10px,2vh,24px)}}
+@media(max-width:1250px){.groups{display:block}section+section{margin-top:clamp(10px,2vh,24px)}section:last-child .list{display:grid;grid-template:repeat(3,auto)/repeat(2,minmax(0,1fr));grid-auto-flow:column;gap:0 24px}}
+h2{border-bottom:1px solid #242424}.list li:first-child>a{border-top:0}
+@media(min-width:601px){section:first-child li:nth-child(5)>a{border-top:0}section:first-child .list{position:relative}section:first-child .list::before{content:'';position:absolute;left:50%;top:clamp(6px,1vh,14px);bottom:clamp(6px,1vh,14px);border-left:1px solid #242424}}
+@media(min-width:601px) and (max-width:1250px){section:last-child li:nth-child(4)>a{border-top:0}}
 @media(max-height:760px) and (min-width:801px){h1{font-size:min(6vw,62px)}.brand-mark{width:50px}}
 @media(max-height:690px) and (min-width:801px){.text{padding-block:14px 66px;gap:5px}.brand-mark{width:44px}h1{font-size:54px}.list a{padding:3px 0}}
 @media(max-width:800px),(max-aspect-ratio:1/1){
@@ -76,7 +81,7 @@ h2{margin:0;font:600 clamp(15px,1.2vw,22px)/1.3 Madefor,Arial,sans-serif;padding
  h2{font-size:17px}.list b{font-size:18px}.list span{font-size:16px}.list a{padding:10px 0}
  .portrait img{position:static;display:block;width:100%;height:auto;margin-top:12px}
 }
-@media(max-width:600px){.groups{display:block}section+section{margin-top:24px}.list span{padding-right:44px}li:has(.icons a+a) span{padding-right:84px}.icons{top:50%}.list .icons a{width:40px;height:44px}.list .icons a:last-child{margin-right:-8px}.icons svg{width:22px;height:22px}}
+@media(max-width:600px){section:first-child .list,section:last-child .list{display:block}section+section{margin-top:24px}.list span{padding-right:44px}li:has(.icons a+a) span{padding-right:84px}.icons{top:50%}.list .icons a{width:40px;height:44px}.list .icons a:last-child{margin-right:-8px}.icons svg{width:22px;height:22px}}
 </style>
 </head>
 <body>
@@ -101,11 +106,6 @@ h2{margin:0;font:600 clamp(15px,1.2vw,22px)/1.3 Madefor,Arial,sans-serif;padding
           <li><a href="https://tzp.academy/" target="_blank" rel="noopener"><b>TZP.academy</b><span data-en="Lessons, questions and exam prep" data-tr="Ders, soru ve sınav hazırlığı">Lessons, questions and exam prep</span></a><div class="icons"><a href="https://tzp.academy/" target="_blank" rel="noopener" aria-label="TZP.academy: Website" title="Website" data-ten="Website" data-ttr="Web sitesi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.6 6 3.6 9s-.6 6-3.6 9c-3-3-3.6-6-3.6-9s.6-6 3.6-9z"/></svg></a></div></li>
           <li><a href="https://tradeartery.com/" target="_blank" rel="noopener"><b>TradeArtery.com</b><span data-en="Global trade map" data-tr="Küresel ticaret haritası">Global trade map</span></a><div class="icons"><a href="https://tradeartery.com/" target="_blank" rel="noopener" aria-label="TradeArtery.com: Website" title="Website" data-ten="Website" data-ttr="Web sitesi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.6 6 3.6 9s-.6 6-3.6 9c-3-3-3.6-6-3.6-9s.6-6 3.6-9z"/></svg></a></div></li>
           <li><a href="https://www.tedarikzinciriportali.com/sozluk" target="_blank" rel="noopener"><b data-en="Supply Chain Glossary" data-tr="Tedarik Zinciri Sözlüğü">Supply Chain Glossary</b><span data-en="Terms and explanations, in Turkish" data-tr="Terimler ve açıklamaları">Terms and explanations, in Turkish</span></a><div class="icons"><a href="https://www.tedarikzinciriportali.com/sozluk" target="_blank" rel="noopener" aria-label="Supply Chain Glossary: Website" title="Website" data-ten="Website" data-ttr="Web sitesi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.6 6 3.6 9s-.6 6-3.6 9c-3-3-3.6-6-3.6-9s.6-6 3.6-9z"/></svg></a></div></li>
-        </ul>
-      </section>
-      <section>
-        <h2 data-en="Construction" data-tr="İnşaat">Construction</h2>
-        <ul class="list">
           <li><a href="https://www.imeceos.app/" target="_blank" rel="noopener"><b>ImeceOS.app</b><span data-en="Open ERP for construction companies" data-tr="İnşaat firmaları için açık ERP">Open ERP for construction companies</span></a><div class="icons"><a href="https://www.imeceos.app/" target="_blank" rel="noopener" aria-label="ImeceOS.app: Website" title="Website" data-ten="Website" data-ttr="Web sitesi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.6 6 3.6 9s-.6 6-3.6 9c-3-3-3.6-6-3.6-9s.6-6 3.6-9z"/></svg></a><a href="https://github.com/sedatonat/ImeceOS" target="_blank" rel="noopener" aria-label="ImeceOS.app: GitHub" title="GitHub" data-ten="GitHub" data-ttr="GitHub"><svg class="dolu" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></div></li>
           <li><a href="https://malzemekodu.com/" target="_blank" rel="noopener"><b>MalzemeKodu.com</b><span data-en="Shared material codes" data-tr="Ortak malzeme kodları">Shared material codes</span></a><div class="icons"><a href="https://malzemekodu.com/" target="_blank" rel="noopener" aria-label="MalzemeKodu.com: Website" title="Website" data-ten="Website" data-ttr="Web sitesi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.6 6 3.6 9s-.6 6-3.6 9c-3-3-3.6-6-3.6-9s.6-6 3.6-9z"/></svg></a></div></li>
         </ul>
