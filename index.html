@@ -2,644 +2,156 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sedat Onat — Supply Chain Systems &amp; iOS</title>
-<meta name="description" content="Sedat Onat builds supply chain software and writes about it. Swift and iOS notes, an AI-built news outlet, a 226-article portal and a 167-term glossary.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sedat Onat | Apps and sites</title>
+<meta name="description" content="Apps and sites by Sedat Onat: supply chain news, a trade map, an open construction ERP, a photo organiser and more.">
 <meta name="author" content="Sedat Onat">
 <link rel="canonical" href="https://sedatonat.dev/">
-
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sedat Onat">
-<meta property="og:title" content="Sedat Onat — Supply Chain Systems &amp; iOS">
-<meta property="og:description" content="Supply chain software, Swift and iOS notes, and an AI-built news outlet.">
+<meta property="og:title" content="Sedat Onat | Apps and sites">
+<meta property="og:description" content="Apps and sites by Sedat Onat: supply chain news, a trade map, an open construction ERP, a photo organiser and more.">
 <meta property="og:url" content="https://sedatonat.dev/">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="tr_TR">
 <meta property="og:image" content="https://sedatonat.dev/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Sedat Onat — Continuity of Growth">
-
+<meta property="og:image:alt" content="Sedat Onat, black and white portrait on a silk wave">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Sedat Onat — Supply Chain Systems &amp; iOS">
-<meta name="twitter:description" content="Supply chain software, Swift and iOS notes, and an AI-built news outlet.">
-<meta name="twitter:image" content="https://sedatonat.dev/og.png">
-
-<meta name="theme-color" content="#0a0a0c">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bruno+Ace+SC&text=SEDATON&family=Inter:wght@300;500;700&family=JetBrains+Mono:wght@400&display=swap">
-<link href="https://fonts.googleapis.com/css2?family=Bruno+Ace+SC&text=SEDATON&family=Inter:wght@300;500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Bruno+Ace+SC&text=SEDATON&family=Inter:wght@300;500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet"></noscript>
+<meta name="theme-color" content="#d3d3db">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="assets/bruno-ace-sc.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/audiowide-latin-400-normal.woff2" crossorigin>
 <style>
-  :root {
-    --bg: #0a0a0c;
-    --fg: #f0f0f0;
-    --fg-2: #b0b0b0;
-    --fg-3: #8a8a8a;
-    --fg-4: #6e6e6e;
-    --line: rgba(255,255,255,0.18);
-    --line-soft: rgba(255,255,255,0.08);
-    --accent: #c97b3f;
-  }
-  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: var(--bg); color: var(--fg);
-    font-weight: 300; line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-  ::selection { background: var(--fg); color: var(--bg); }
-  a { color: inherit; text-decoration: none; }
-  button { font: inherit; cursor: pointer; background: transparent; border: 0; color: inherit; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-
-  /* HERO STAGE */
-  .stage {
-    position: relative;
-    height: 100vh;
-    height: 100svh;
-    min-height: 560px;
-    overflow: hidden;
-  }
-  .bg-atmos {
-    position: absolute; inset: 0; z-index: 0;
-    background:
-      radial-gradient(ellipse 90% 70% at 50% 55%, rgba(80,80,90,0.35) 0%, transparent 65%),
-      radial-gradient(ellipse 60% 40% at 20% 80%, rgba(50,50,60,0.45) 0%, transparent 55%),
-      radial-gradient(ellipse 60% 40% at 85% 70%, rgba(60,60,70,0.35) 0%, transparent 60%),
-      linear-gradient(180deg, #0e0e12 0%, #050507 70%, #020203 100%);
-  }
-  .bg-mist {
-    position: absolute; inset: 0; z-index: 0;
-    background-image:
-      radial-gradient(circle at 30% 25%, rgba(255,255,255,0.04) 0%, transparent 35%),
-      radial-gradient(circle at 70% 30%, rgba(255,255,255,0.03) 0%, transparent 30%),
-      radial-gradient(circle at 50% 90%, rgba(255,255,255,0.05) 0%, transparent 40%);
-    filter: blur(40px);
-  }
-  .bg-grain {
-    position: absolute; inset: 0; z-index: 1;
-    background-image:
-      linear-gradient(rgba(255,255,255,0.012) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.012) 1px, transparent 1px);
-    background-size: 110px 110px;
-    mask-image: radial-gradient(ellipse 70% 60% at center, black 0%, transparent 80%);
-    -webkit-mask-image: radial-gradient(ellipse 70% 60% at center, black 0%, transparent 80%);
-    pointer-events: none;
-  }
-
-  /* TOP NAV */
-  .nav {
-    position: absolute; top: 0; left: 0; right: 0; z-index: 10;
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 32px 56px;
-  }
-  .nav .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.30em;
-    font-family: 'Bruno Ace SC', sans-serif;
-    font-size: 32px;
-    letter-spacing: 0.16em;
-    color: var(--fg);
-    font-weight: 400;
-    text-shadow: 0 0 1px var(--fg);
-  }
-  .nav .brand-mark {
-    width: 1.06em;
-    height: 1.06em;
-    flex: none;
-    fill: currentColor;
-  }
-  .nav .right {
-    display: flex; gap: 14px; align-items: center;
-    color: var(--fg-2);
-  }
-  .nav .right .icon {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 38px; height: 38px;
-    border: 1px solid var(--line-soft);
-    border-radius: 50%;
-    transition: color .25s ease, border-color .25s ease, background .25s ease;
-    color: var(--fg-2);
-  }
-  .nav .right .icon:hover {
-    color: var(--fg);
-    border-color: var(--line);
-    background: rgba(255,255,255,0.04);
-  }
-  .nav .right svg { width: 16px; height: 16px; }
-
-  .lang {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px; letter-spacing: 0.14em;
-    color: var(--fg-3);
-    border: 1px solid var(--line-soft);
-    border-radius: 999px;
-    padding: 9px 14px;
-    transition: color .25s ease, border-color .25s ease, background .25s ease;
-  }
-  .lang:hover { color: var(--fg); border-color: var(--line); background: rgba(255,255,255,0.04); }
-
-  /* CENTER */
-  .center {
-    position: relative; z-index: 5;
-    height: 100%;
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    padding: 0 56px;
-  }
-
-  .title {
-    font-family: 'Inter', sans-serif;
-    font-weight: 700;
-    font-size: clamp(64px, 11vw, 168px);
-    line-height: 0.96;
-    letter-spacing: -0.045em;
-    color: var(--fg);
-    text-align: center;
-    text-wrap: balance;
-    margin: 0;
-  }
-
-  .role {
-    margin-top: 26px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    color: var(--fg-3);
-    text-align: center;
-  }
-
-  .cta {
-    margin-top: 52px;
-    display: inline-flex; align-items: center; gap: 14px;
-    border: 1px solid var(--line);
-    padding: 18px 40px;
-    border-radius: 999px;
-    font-family: 'Inter', sans-serif;
-    font-size: 13px;
-    letter-spacing: 0.04em;
-    color: var(--fg);
-    background: rgba(0,0,0,0.18);
-    backdrop-filter: blur(8px);
-    transition: background .35s ease, color .35s ease, border-color .35s ease;
-  }
-  .cta:hover { background: var(--fg); color: #000; border-color: var(--fg); }
-  .cta .arr-down { display: inline-block; transition: transform .35s ease; }
-  .cta:hover .arr-down { transform: translateY(3px); }
-
-  /* fade-in */
-  .fade { opacity: 0; transform: translateY(14px); animation: fade-up 1.2s cubic-bezier(.2,.7,.3,1) forwards; }
-  .fade-1 { animation-delay: .15s; }
-  .fade-2 { animation-delay: .35s; }
-  .fade-3 { animation-delay: .55s; }
-  @keyframes fade-up { to { opacity: 1; transform: translateY(0); } }
-
-  /* PROJECTS SECTION */
-  .projects-section {
-    background: var(--bg);
-    padding: 120px 56px 120px;
-    position: relative;
-  }
-  .projects-section::before {
-    content: ""; position: absolute; top: 0; left: 56px; right: 56px;
-    height: 1px; background: var(--line-soft);
-  }
-  .projects-wrap { max-width: 920px; margin: 0 auto; }
-  .projects-tag {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px; letter-spacing: 0.3em;
-    color: var(--fg-3); text-transform: uppercase;
-    font-weight: 400;
-    margin-bottom: 36px;
-  }
-  .projects-tag::before { content: "/ "; color: var(--fg-4); }
-
-  .projects {
-    list-style: none;
-    border-top: 1px solid var(--line-soft);
-  }
-  .projects li { border-bottom: 1px solid var(--line-soft); }
-  .projects a {
-    display: grid;
-    grid-template-columns: 80px 1fr auto auto;
-    gap: 32px; align-items: center;
-    padding: 22px 0;
-    transition: color .25s, padding-left .25s;
-  }
-  .projects a:hover { color: var(--accent); padding-left: 8px; }
-  .projects .num {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 15px; letter-spacing: 0.25em;
-    color: var(--fg);
-    align-self: start;
-    padding-top: 3px;
-  }
-  .projects .name-l {
-    font-family: 'Inter', sans-serif;
-    font-size: 22px; font-weight: 300;
-    color: var(--fg-2); letter-spacing: -0.01em;
-    transition: color .25s;
-  }
-  .projects a:hover .name-l { color: var(--accent); }
-  .projects .meta {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 14px; letter-spacing: 0.3em;
-    color: var(--fg); text-transform: uppercase;
-  }
-  .projects .arr {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 14px; color: var(--fg-3);
-    transition: transform .25s, color .25s;
-    width: 16px; text-align: right;
-    align-self: start;
-    padding-top: 3px;
-  }
-  .projects a:hover .arr { color: var(--accent); transform: translate(4px, -4px); }
-
-  .projects-foot {
-    margin-top: 60px;
-    display: flex; justify-content: space-between; align-items: center;
-    flex-wrap: wrap; gap: 12px;
-    padding-top: 30px;
-    border-top: 1px solid var(--line-soft);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px; letter-spacing: 0.25em;
-    color: var(--fg-4); text-transform: uppercase;
-  }
-  .projects-foot a { color: var(--fg-3); transition: color .2s; }
-  .projects-foot a:hover { color: var(--fg); }
-
-  /* CONTACT POPOVER */
-  .contact-wrap { position: relative; }
-  .contact-pop {
-    position: absolute;
-    top: calc(100% + 10px); right: 0;
-    background: rgba(15,15,18,0.96);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 6px;
-    display: none;
-    flex-direction: column;
-    min-width: 160px;
-    box-shadow: 0 12px 36px rgba(0,0,0,0.55);
-    z-index: 50;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    opacity: 0;
-    transform: translateY(-4px);
-    transition: opacity .18s ease, transform .18s ease;
-  }
-  .contact-pop.show { display: flex; opacity: 1; transform: translateY(0); }
-  .contact-pop a, .contact-pop button {
-    display: flex; align-items: center; gap: 10px;
-    padding: 10px 14px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px; letter-spacing: 0.16em;
-    color: var(--fg-2);
-    border-radius: 8px;
-    text-transform: uppercase;
-    transition: color .15s, background .15s;
-    text-align: left;
-    width: 100%;
-  }
-  .contact-pop a:hover, .contact-pop button:hover {
-    color: var(--fg);
-    background: rgba(255,255,255,0.05);
-  }
-  .contact-pop .dot {
-    width: 6px; height: 6px; border-radius: 50%;
-    background: var(--fg-3);
-    flex-shrink: 0;
-  }
-  .contact-pop a:hover .dot, .contact-pop button:hover .dot { background: var(--accent); }
-
-  /* TOAST */
-  .toast {
-    position: fixed; top: 28px; left: 50%; transform: translate(-50%, -8px);
-    background: var(--fg); color: var(--bg);
-    padding: 12px 22px; border-radius: 999px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px; letter-spacing: 0.08em;
-    opacity: 0; transition: opacity .25s ease, transform .25s ease;
-    pointer-events: none; z-index: 100;
-    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
-    white-space: nowrap;
-  }
-  .toast.show { opacity: 1; transform: translate(-50%, 0); }
-
-  /* RESPONSIVE */
-  @media (max-width: 900px) {
-    .nav { padding: 22px 28px; }
-    .nav .brand { font-size: 24px; letter-spacing: 0.14em; }
-    .center { padding: 0 28px; }
-    .projects-section { padding: 80px 28px; }
-    .projects-section::before { left: 28px; right: 28px; }
-    .projects a {
-      grid-template-columns: 50px 1fr auto;
-      grid-template-areas: "num name arr" ".  meta arr";
-      gap: 4px 16px;
-    }
-    .projects .num  { grid-area: num; }
-    .projects .name-l { grid-area: name; font-size: 18px; }
-    .projects .meta {
-      grid-area: meta;
-      font-size: 10px; letter-spacing: 0.22em;
-      color: var(--fg-3);
-    }
-    .projects .arr  { grid-area: arr; }
-  }
-  @media (max-width: 480px) {
-    .nav { padding: 18px 20px; }
-    .nav .brand { font-size: 20px; }
-    .nav .right { gap: 10px; }
-    .nav .right .icon { width: 34px; height: 34px; }
-    .center { padding: 0 20px; }
-    .title { font-size: 56px; }
-    .role { font-size: 10px; letter-spacing: 0.2em; margin-top: 20px; }
-    .cta { margin-top: 40px; padding: 16px 30px; font-size: 12px; }
-    .projects-section { padding: 60px 20px; }
-    .projects-section::before { left: 20px; right: 20px; }
-    .projects a { padding: 18px 0; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .fade { opacity: 1; transform: none; animation: none; }
-    *, *::before, *::after {
-      animation-duration: .001ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: .001ms !important;
-    }
-  }
+@font-face{font-family:'Bruno Ace SC';src:url(assets/bruno-ace-sc.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Audiowide';src:url(assets/audiowide-latin-ext-400-normal.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:'Audiowide';src:url(assets/audiowide-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+@font-face{font-family:'Madefor';src:url(assets/wix-madefor-text-latin-ext-wght-normal.woff2) format('woff2');font-weight:400 800;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB}
+@font-face{font-family:'Madefor';src:url(assets/wix-madefor-text-latin-wght-normal.woff2) format('woff2');font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#d3d3db;color:#242424;font:17px/1.45 Madefor,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,p,ul{margin:0;padding:0}ul{list-style:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid #15161a;outline-offset:4px}
+.wave{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+h1{font:400 clamp(44px,6vw,112px)/1 'Bruno Ace SC',Audiowide,sans-serif;white-space:nowrap}
+.brand-mark{display:block;width:clamp(54px,5vw,96px);height:auto;fill:#15161a}
+.links{font-size:clamp(16px,1.15vw,22px);display:flex;flex-wrap:wrap;gap:4px 26px}
+.links a,.links button{text-decoration:underline 1px;text-underline-offset:5px;padding:4px 0}
+.links a:hover,.links button:hover{text-decoration-thickness:2px}
+.page{position:relative;isolation:isolate;overflow:hidden;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) 40vw}
+.text{position:relative;z-index:1;padding:clamp(18px,3.6vh,48px) 0 clamp(16px,3.6vh,44px) 4.4vw;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(8px,1.8vh,24px)}
+.lead{font-size:clamp(17px,1.35vw,26px);font-weight:600}
+.list{display:grid;grid-template:repeat(7,auto)/repeat(2,minmax(0,1fr));grid-auto-flow:column;gap:0 34px}
+.list a{display:block;height:100%;padding:clamp(4px,.95vh,14px) 0;border-top:1px solid #242424}
+.list b{display:block;font:400 clamp(16px,1.35vw,27px)/1.2 Audiowide,sans-serif;overflow-wrap:anywhere}
+.list span{display:block;font-size:clamp(14px,1.1vw,21px);line-height:1.4;color:#35363b}
+.list a:hover b{text-decoration:underline 2px;text-underline-offset:5px}
+.portrait img{position:absolute;right:0;bottom:0;width:47vw;height:88vh;object-fit:contain;object-position:100% 100%}
+@media(max-height:760px) and (min-width:801px){h1{font-size:min(6vw,62px)}.brand-mark{width:50px}}
+@media(max-height:690px) and (min-width:801px){.text{padding-block:14px 10px;gap:5px}.brand-mark{width:44px}h1{font-size:54px}.list a{padding:3px 0}}
+@media(max-width:800px),(max-aspect-ratio:1/1){
+ .page{display:block}
+ .text{padding:22px 20px 0;gap:18px}
+ h1{font-size:min(11.4vw,84px)}
+ .list b{font-size:18px}.list span{font-size:16px}.list a{padding:10px 0}
+ .portrait img{position:static;display:block;width:100%;height:auto;margin-top:12px}
+}
+@media(max-width:600px){.list{display:block}}
 </style>
 </head>
 <body>
-
-<main>
-<div class="stage">
-  <div class="bg-atmos"></div>
-  <div class="bg-mist"></div>
-  <div class="bg-grain"></div>
-
-  <nav class="nav fade fade-1">
-    <a href="/" class="brand"><svg class="brand-mark" viewBox="-8.5 0 817 817" aria-hidden="true"><path d="M382.5.6C207.5 9.5 71.1 112.8 13.4 280.3c-4.4 12.8-4.5 15.9-.2 12 2.4-2.2 2.4-1.6-1.6 14.4C2.4 343.4-2.3 385.6.4 407.4c1.1 8.5 1.5 7 4.2-17.5 2.6-23.4 7.2-55 8.1-55.9.3-.3.3 1.7-.1 4.5A396 396 0 0 0 8.8 414q1.2 3.1 1.1.5c5-145.4 65.9-258.2 178.6-330.7C422.2-66.4 733 84.6 761.1 362a389 389 0 0 1-99.9 303.5c-8.7 9.6-10.9 13-7.7 12.3.8-.2 8.2-6.5 16.5-14.2 17.1-15.6 18.8-16.4 9.8-4.5-22.9 30.5-80.5 77-133.3 107.5-8.2 4.7-2.7 4.1 8.7-1.1 137.9-61.8 218.5-186.6 230.5-356.8 1.8-25.7 3.3-32.2 3.3-14.4 0 42.6-8.6 101.2-19.8 135.2-7.6 23.2-48.5 100.9-65.7 124.9-29.1 40.8-84.2 85.2-139 112.1-47.7 23.4-76.4 30.6-163.5 41.1-14.9 1.8-23 4-11 3 11.9-1.1 50.1-2.8 50.6-2.3.2.2-9.7 1.5-22.1 2.8-23 2.4-26.1 3.2-17.7 4.6 13.3 2.3 35.5.8 63.7-4.3C706.9 767.7 852 529 782.5 288.5 733.2 118.1 557.6-8.3 382.5.6"/><path d="m396 164.6-8 1.8c-9.3 1.5-38.3 9.8-45 12.8-2.5 1.2-7.2 3.1-10.5 4.3-11 4.1-12.9 5-26.5 11.7-90 44.9-130.6 123.4-103 199 11.6 31.8 42.3 51 84.2 52.5 30.5 1.1 45.8-3.2 85.8-24 67.7-35.3 87.5-40.8 118.5-33.1 34.4 8.5 54.8 41 48.5 77.3-1.8 10.6-9.3 30.9-11.9 32.6q-1 .6-1.1 2c0 1.7-6.1 10.8-10.7 16a59 59 0 0 0-5 6.2q-1.5 2.1-2.4 2.3c-.4 0-4.8 4.1-9.6 9.1a368 368 0 0 1-50.3 42.2c-3 2-8.4 5.9-12 8.7s-10.1 6.9-14.5 9.2a63 63 0 0 0-12 7.2c-1.6.9-4.5 2.8-6.3 4.1a37 37 0 0 1-8 4.1c-2.6 1-7.9 3.8-11.8 6.2-7.2 4.4-12.1 6.3-49.3 19.8a682 682 0 0 0-22 8.4c-3.3 2 14.4-.2 24.4-3.1a97 97 0 0 1 10.3-2.5c.4.5-10.2 4-24.8 8.3-9.9 2.9-10.7 3.2-5.9 2.8l10-1c4.2-.4 8.7-1 15.4-2.1q3.3-.6 1.4.5c-3.7 2.4-52.3 13.6-69.2 16.1-13.6 1.9-12 4.2 3.1 4.1 4.8 0 12.5-.7 17.2-1.5s8.8-1.2 9.2-1c.4.3 2.6 0 4.8-.6a126 126 0 0 0 20-4.5 101 101 0 0 1 18.5-3.8l6.5-1.2a125 125 0 0 0 31.7-9.7c.6-.5 3.1-1.1 5.5-1.3a48 48 0 0 0 18.5-8.3c1.7-1.2 3.6-2.2 4.2-2.2s2.5-.9 4.3-2 3.9-2 4.7-2 2.7-1.5 4.2-3.2c2.4-2.8 3-3.1 3.8-1.8.9 1.3 1.6 1 4.3-1.9 1.8-1.8 2.7-3.1 2.1-2.7q-1.2.6-1.3-.1a20 20 0 0 1 5.7-3.6c4.5-2.2 5.4-2.4 4-.9-2.9 3.2-1.9 3.8 1.3.7 1.6-1.5 2.7-3.1 2.5-3.5-.9-1.5 14.2-10.9 16.4-10.3q2.2.6 2.1-1c0-.9 1-2.2 2.3-2.8a91 91 0 0 0 11.8-9.2 65 65 0 0 1 12.5-8.2c3.4 0 39.7-36.3 50-49.8 8.8-11.7 21.4-35.4 21.4-40.5q.1-1 1-1.2c.6 0 1-1.1 1-2.4s.6-2.9 1.4-3.5c1.3-1.1 1.6-2.6 3.6-17.6 3.7-28.7-8.8-65.9-28-83.5l-2.9-3.8c-1.2-1.7-2.9-3.2-3.7-3.2q-1.4-.1-2-1.5t-1.3-1.1c-.4.3-2.2-1.1-4-3A57 57 0 0 0 508 359l-9.5-3c-12.5-4.9-50.5-4-68 1.6a269 269 0 0 0-33.5 13.6q0 .8-.9.3c-.5-.3-1.6.1-2.4.9q-1.4 1.3-2 1t-2.4.5l-7.8 3.6a77 77 0 0 0-8.5 4.1c-1.4.8-3.3 1.8-4.3 2.1-4.4 1.4-24 12.4-25 14-.4.7-2 1.2-3.5 1.1s-4.1.6-5.8 1.5c-3.9 2-22 6.5-29.4 7.3-3 .3-6.9 1-8.7 1.5-2.2.7-5.2.6-10.3-.5-4-.8-7.8-1.2-8.6-.9s-1.9.1-2.6-.4-2.4-.8-3.8-.9q-9.2-.2-13.7-4.5a13 13 0 0 0-4.3-2.9c-4.4 0-15-15.4-15.3-22.4-.1-2-.6-3.6-1.1-3.6q-.7-.1-.3-1.5.5-1.4-.3-2c-.6-.4-1-2.4-1-4.6s-.4-3.9-.8-3.9c-1.4 0-.9-26.5.6-28.3q1.2-1.5.3-2.1c-.5-.3-.7-1.6-.4-2.9.5-2.1.8-3 3.2-9.1.7-1.6 1-3.1.7-3.4s.7-2.8 2.1-5.6 2.8-5.7 2.9-6.5q.4-1.4 1.9-2.3a33 33 0 0 0 5-8.1c7.7-16.4 22.6-32 43.6-45.8a129 129 0 0 0 9.2-6.6c1.2-1.2 4.6-3.4 7.5-4.9a64 64 0 0 0 12.1-7.1c1-1.3 10.3-5.8 15.1-7.3 2.5-.8 5.4-1.9 6.5-2.6a131 131 0 0 1 13-4.9c6-2 11.2-3.9 11.5-4.2.8-.8-6 .7-10.7 2.4s-8.1 1.3-4.6-.5c1.2-.7 3.5-1.4 5-1.6 3.7-.5 7.9-2.2 8.8-3.6 1-1.7 7.6-4.2 13-5.1 2.8-.4 8.3-1.9 12.4-3.3s7.7-2.4 7.9-2.1q.6.4 1.8-.6a155 155 0 0 1 30.3-4.9c13.1-1.5 12.7-3.1-.7-2.7-6.2.2-11.5 0-11.7-.4a43 43 0 0 1 14.3-2.9q2-.1 2.2-1.1-.1-1-2.2-.6a77 77 0 0 1-10.3.8c-4.4.1-14.1 1.4-21.5 3l-19.5 4a47 47 0 0 0-9.5 2.9 40 40 0 0 1-9.2 2.9c-3.1.5-7.4 1.7-9.5 2.6l-11.3 4.2a290 290 0 0 0-50.2 25.3c-.7 0-9.7 5.8-16.3 10.5q-1.4.7-2.2.1-.6-.9.5-1.3c.7-.3 3.3-2.3 5.8-4.4s5.5-4.4 6.7-5l11.7-7.4c10-6.5 21.4-12.6 32.1-17l12.4-5.2a378 378 0 0 1 22.5-7.8 70 70 0 0 0 16.3-6.4c-.4-1.5 7.5-3.4 11.7-2.7q3.1.4 2.2-.3c-1.7-1 .7-2.1 4.1-2q3.1-.1.2.9-2.7 1.1 1 .7 2.8-.3 2.8-1.2c-.1-.6 1-1.2 2.3-1.3q2.3-.1 2 .7t2.2.3q2.8-.6.9-1-1.5-.4-1.2-1.3c.8-1.2-.8-1.1-9 .5-3.8.8-9.1 1.7-11.6 2s-8.1 1.5-12.4 2.7a39 39 0 0 1-8.1 1.6 201 201 0 0 1 39.6-10c.8-.3 3.1-.8 5-1.2l8.5-1.5c2.8-.5 10-1.4 16-2a105 105 0 0 0 16-2.5c8-.7 14.5-1.9 14.5-2.7q-.2-.9-2.7-.3c-1.6.4-5.6.6-9 .6a321 321 0 0 0-34.8 3c-4.9.6-10.7 1.1-12.8 1s-4.3.2-5 .6c-1.7 1-3.2 1.4-11.2 2.3-8.1 1-16.6 2.9-18 4.1-.5.5-2.5.9-4.5.9-2.1 0-5.1.7-6.8 1.5a18 18 0 0 1-6.4 1.8c-1.8.1-3.9.8-4.6 1.4-.7.7-2.2 1.3-3.2 1.3-1.1 0-3.5.8-5.5 1.7q-3.5 1.7-4.5.7-1.1-1 3.2-2.4c2.4-.8 5.2-1.9 6.3-2.6 1.1-.6 5.6-2.2 10-3.4l10.5-3.1c1.4-.5 9-2.5 17-4.4l17.5-4.4c5.4-1.6-2.1-1.2-9.5.5m-57 20.9c0 .4-6.7 3.5-7.6 3.5-1.6 0 .1-2 2.4-2.8 3-1.2 5.2-1.4 5.2-.7m-23.5 11-13.4 6.5c-1.5 0 9-7.1 11.3-7.6 1.5-.3 4.4-1.7 6.3-3 2-1.3 4.7-2.4 6.2-2.4q2.5 0-10.4 6.5m-14.5 7c0 .5-11.8 7.5-12.8 7.5-.4 0 1.1-1.5 3.3-3.4s4.4-3.2 5.1-2.9q1.2.3 1.9-.6c.6-1.1 2.5-1.5 2.5-.6M283.5 214c-1.6 1.1-3.4 2-4 2-1.2 0 4.6-3.8 6-3.9.6-.1-.3.8-2 1.9m64.3.1c-.5 1.4-9.4 4.9-12.4 4.9-1.1 0-2.9.9-3.9 2s-2.2 2-2.7 2-4.2 1.6-8.1 3.7c-15.4 7.8-19.6 9.5-18.3 7.4a3 3 0 0 1 2.2-1.1c.8 0 2-.5 2.7-1 5.5-4.8 13.8-9 30.7-15.6 9.5-3.7 10.3-3.9 9.8-2.3m-73.8 5.4a350 350 0 0 0-24.5 21.4 45 45 0 0 1-8.5 7.6c4.8-6.4 33-31.3 33-29m-.6 20.7a107 107 0 0 1-14.6 14.7c-1.3.6-3.2 2.4-4.3 4a55 55 0 0 1-10.5 11.5c0-.5 1.1-2.2 2.5-3.8s2.5-3.4 2.5-3.9c0-1.2 23-23.7 24.2-23.7q.8 0 .2 1.2m19.2 1.3c-1.6 1.4-3.1 2.3-3.4 2-.7-.6 3.8-4.5 5.2-4.5q.8.2-1.8 2.5m-10 6.9c-5.2 5.4-13 10.1-9.1 5.3 1.7-1.9 3.5-3.6 4.2-3.6q1.2-.2 2-1.4a12 12 0 0 1 5.4-3.7c.4 0-.8 1.5-2.5 3.4m-14.2 11.8c-1 1.3-3.4 3.6-5.3 5.3-3.8 3.2-3.5 2.7 4.3-6.1 1.9-2.3 2.8-1.5 1 .8M251 278.7c0 1-1.4 3.4-3.1 5.3-3 3.5-3 3.5-.2-1.7 3.1-5.8 3.3-6.1 3.3-3.6m-15.5 5.7c-1 1.4-2.2 2.6-2.7 2.6s0-1.4 1.2-3.1c2.6-3.6 3.9-3.2 1.5.5m-8.6 15.8q-2.1 4-2.7 2.9-.2-1.2.4-2c.5-.3 1.5-1.9 2.2-3.5q1.2-2.6 1.8-2.3c.3.3-.5 2.5-1.7 4.9m276.9-135.5c1.2.2 3 .2 4 0q1.2-.5-2.3-.4t-1.7.4M382 801c0 .6 10 1 28 1s28-.4 28-1-10-1-28-1-28 .4-28 1"/></svg>SEDAT ONAT</a>
-    <div class="right">
-      <button type="button" class="lang" id="lang-toggle" aria-label="Switch language">TR</button>
-      <a class="icon" href="https://github.com/sedatonat" target="_blank" rel="noopener" aria-label="GitHub">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-.99-.02-1.94-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.27-5.23-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.17a10.94 10.94 0 0 1 5.74 0c2.19-1.48 3.15-1.17 3.15-1.17.62 1.58.23 2.75.11 3.04.74.8 1.18 1.82 1.18 3.07 0 4.4-2.69 5.37-5.25 5.65.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12c0-6.35-5.15-11.5-12-11.5z"/></svg>
-      </a>
-      <div class="contact-wrap">
-        <a class="icon" href="mailto:info@sedatonat.com" id="contact-link" aria-label="Contact" aria-haspopup="true" aria-expanded="false" aria-controls="contact-pop">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-        </a>
-        <div class="contact-pop" id="contact-pop">
-          <a href="mailto:info@sedatonat.com"><span class="dot"></span>Mail</a>
-          <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=info@sedatonat.com" target="_blank" rel="noopener"><span class="dot"></span>Gmail</a>
-          <button type="button" id="copy-email"><span class="dot"></span><span data-en="Copy" data-tr="Kopyala">Copy</span></button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <div class="center">
-    <h1 class="title fade fade-2" data-en="Continuity<br>of Growth" data-tr="Gelişimin<br>Sürekliliği">Continuity<br>of Growth</h1>
-    <p class="role fade fade-2" data-en="Procurement Manager · Writer · Builder" data-tr="Satınalma Yöneticisi · Yazar · Yapıcı">Procurement Manager · Writer · Builder</p>
-    <a href="#projects" class="cta fade fade-3"><span data-en="My projects" data-tr="Projelerim">My projects</span><span class="arr-down" aria-hidden="true">↓</span></a>
-  </div>
-</div>
-
-<section class="projects-section" id="projects">
-  <div class="projects-wrap">
-    <h2 class="projects-tag" data-en="Projects" data-tr="Projeler">Projects</h2>
-    <ul class="projects">
-      <li>
-        <a href="https://apps.apple.com/app/albumize/id6762205813" target="_blank" rel="noopener">
-          <span class="num">01</span>
-          <span class="name-l">Albumize · iOS</span>
-          <span class="meta" data-en="iOS · App Store" data-tr="iOS · App Store">iOS · App Store</span>
-          <span class="arr" aria-hidden="true">↗</span>
-        </a>
-      </li>
-      <li>
-        <a href="https://apps.apple.com/app/tzp-news/id6767178018" target="_blank" rel="noopener">
-          <span class="num">02</span>
-          <span class="name-l">TZP News · iOS</span>
-          <span class="meta" data-en="iOS · App Store" data-tr="iOS · App Store">iOS · App Store</span>
-          <span class="arr" aria-hidden="true">↗</span>
-        </a>
-      </li>
-      <li>
-        <a href="https://tzp.news" target="_blank" rel="noopener">
-          <span class="num">03</span>
-          <span class="name-l">TZP.news</span>
-          <span class="meta" data-en="Built with Claude Cowork" data-tr="Claude Cowork ile">Built with Claude Cowork</span>
-          <span class="arr" aria-hidden="true">↗</span>
-        </a>
-      </li>
-      <li>
-        <a href="https://tzp.academy" target="_blank" rel="noopener">
-          <span class="num">04</span>
-          <span class="name-l">TZP.academy</span>
-          <span class="meta" data-en="Learning platform" data-tr="Öğrenme platformu">Learning platform</span>
-          <span class="arr" aria-hidden="true">↗</span>
-        </a>
-      </li>
-      <li>
-        <a href="https://tradeartery.com" target="_blank" rel="noopener">
-          <span class="num">05</span>
-          <span class="name-l">TradeArtery.com</span>
-          <span class="meta" data-en="Global trade map" data-tr="Küresel ticaret haritası">Global trade map</span>
-          <span class="arr" aria-hidden="true">↗</span>
-        </a>
-      </li>
-      <li>
-        <a href="https://www.tedarikzinciriportali.com" target="_blank" rel="noopener">
-          <span class="num">06</span>
-          <span class="name-l">TedarikZinciriPortali.com</span>
-          <span class="meta" data-en="226 articles" data-tr="226 makale">226 articles</span>
-          <span class="arr" aria-hidden="true">↗</span>
-        </a>
-      </li>
-      <li>
-        <a href="https://www.tedarikzinciriportali.com/sozluk" target="_blank" rel="noopener">
-          <span class="num">07</span>
-          <span class="name-l">SupplyChainGlossary</span>
-          <span class="meta" data-en="167 terms" data-tr="167 terim">167 terms</span>
-          <span class="arr" aria-hidden="true">↗</span>
-        </a>
-      </li>
-      <li>
-        <a href="https://sedatonat.finance" target="_blank" rel="noopener">
-          <span class="num">08</span>
-          <span class="name-l">SedatOnat.finance</span>
-          <span class="meta" data-en="Markets" data-tr="Piyasalar">Markets</span>
-          <span class="arr" aria-hidden="true">↗</span>
-        </a>
-      </li>
-      <li>
-        <a href="https://github.com/sedatonat" target="_blank" rel="noopener">
-          <span class="num">09</span>
-          <span class="name-l">GitHub · @sedatonat</span>
-          <span class="meta" data-en="Source" data-tr="Kaynak">Source</span>
-          <span class="arr" aria-hidden="true">↗</span>
-        </a>
-      </li>
+<div class="page">
+  <img class="wave" src="assets/dalga-ilk.webp" alt="" width="1600" height="900">
+  <main class="text">
+    <svg class="brand-mark" viewBox="-8.5 0 817 817" aria-hidden="true"><path d="M382.5.6C207.5 9.5 71.1 112.8 13.4 280.3c-4.4 12.8-4.5 15.9-.2 12 2.4-2.2 2.4-1.6-1.6 14.4C2.4 343.4-2.3 385.6.4 407.4c1.1 8.5 1.5 7 4.2-17.5 2.6-23.4 7.2-55 8.1-55.9.3-.3.3 1.7-.1 4.5A396 396 0 0 0 8.8 414q1.2 3.1 1.1.5c5-145.4 65.9-258.2 178.6-330.7C422.2-66.4 733 84.6 761.1 362a389 389 0 0 1-99.9 303.5c-8.7 9.6-10.9 13-7.7 12.3.8-.2 8.2-6.5 16.5-14.2 17.1-15.6 18.8-16.4 9.8-4.5-22.9 30.5-80.5 77-133.3 107.5-8.2 4.7-2.7 4.1 8.7-1.1 137.9-61.8 218.5-186.6 230.5-356.8 1.8-25.7 3.3-32.2 3.3-14.4 0 42.6-8.6 101.2-19.8 135.2-7.6 23.2-48.5 100.9-65.7 124.9-29.1 40.8-84.2 85.2-139 112.1-47.7 23.4-76.4 30.6-163.5 41.1-14.9 1.8-23 4-11 3 11.9-1.1 50.1-2.8 50.6-2.3.2.2-9.7 1.5-22.1 2.8-23 2.4-26.1 3.2-17.7 4.6 13.3 2.3 35.5.8 63.7-4.3C706.9 767.7 852 529 782.5 288.5 733.2 118.1 557.6-8.3 382.5.6"/><path d="m396 164.6-8 1.8c-9.3 1.5-38.3 9.8-45 12.8-2.5 1.2-7.2 3.1-10.5 4.3-11 4.1-12.9 5-26.5 11.7-90 44.9-130.6 123.4-103 199 11.6 31.8 42.3 51 84.2 52.5 30.5 1.1 45.8-3.2 85.8-24 67.7-35.3 87.5-40.8 118.5-33.1 34.4 8.5 54.8 41 48.5 77.3-1.8 10.6-9.3 30.9-11.9 32.6q-1 .6-1.1 2c0 1.7-6.1 10.8-10.7 16a59 59 0 0 0-5 6.2q-1.5 2.1-2.4 2.3c-.4 0-4.8 4.1-9.6 9.1a368 368 0 0 1-50.3 42.2c-3 2-8.4 5.9-12 8.7s-10.1 6.9-14.5 9.2a63 63 0 0 0-12 7.2c-1.6.9-4.5 2.8-6.3 4.1a37 37 0 0 1-8 4.1c-2.6 1-7.9 3.8-11.8 6.2-7.2 4.4-12.1 6.3-49.3 19.8a682 682 0 0 0-22 8.4c-3.3 2 14.4-.2 24.4-3.1a97 97 0 0 1 10.3-2.5c.4.5-10.2 4-24.8 8.3-9.9 2.9-10.7 3.2-5.9 2.8l10-1c4.2-.4 8.7-1 15.4-2.1q3.3-.6 1.4.5c-3.7 2.4-52.3 13.6-69.2 16.1-13.6 1.9-12 4.2 3.1 4.1 4.8 0 12.5-.7 17.2-1.5s8.8-1.2 9.2-1c.4.3 2.6 0 4.8-.6a126 126 0 0 0 20-4.5 101 101 0 0 1 18.5-3.8l6.5-1.2a125 125 0 0 0 31.7-9.7c.6-.5 3.1-1.1 5.5-1.3a48 48 0 0 0 18.5-8.3c1.7-1.2 3.6-2.2 4.2-2.2s2.5-.9 4.3-2 3.9-2 4.7-2 2.7-1.5 4.2-3.2c2.4-2.8 3-3.1 3.8-1.8.9 1.3 1.6 1 4.3-1.9 1.8-1.8 2.7-3.1 2.1-2.7q-1.2.6-1.3-.1a20 20 0 0 1 5.7-3.6c4.5-2.2 5.4-2.4 4-.9-2.9 3.2-1.9 3.8 1.3.7 1.6-1.5 2.7-3.1 2.5-3.5-.9-1.5 14.2-10.9 16.4-10.3q2.2.6 2.1-1c0-.9 1-2.2 2.3-2.8a91 91 0 0 0 11.8-9.2 65 65 0 0 1 12.5-8.2c3.4 0 39.7-36.3 50-49.8 8.8-11.7 21.4-35.4 21.4-40.5q.1-1 1-1.2c.6 0 1-1.1 1-2.4s.6-2.9 1.4-3.5c1.3-1.1 1.6-2.6 3.6-17.6 3.7-28.7-8.8-65.9-28-83.5l-2.9-3.8c-1.2-1.7-2.9-3.2-3.7-3.2q-1.4-.1-2-1.5t-1.3-1.1c-.4.3-2.2-1.1-4-3A57 57 0 0 0 508 359l-9.5-3c-12.5-4.9-50.5-4-68 1.6a269 269 0 0 0-33.5 13.6q0 .8-.9.3c-.5-.3-1.6.1-2.4.9q-1.4 1.3-2 1t-2.4.5l-7.8 3.6a77 77 0 0 0-8.5 4.1c-1.4.8-3.3 1.8-4.3 2.1-4.4 1.4-24 12.4-25 14-.4.7-2 1.2-3.5 1.1s-4.1.6-5.8 1.5c-3.9 2-22 6.5-29.4 7.3-3 .3-6.9 1-8.7 1.5-2.2.7-5.2.6-10.3-.5-4-.8-7.8-1.2-8.6-.9s-1.9.1-2.6-.4-2.4-.8-3.8-.9q-9.2-.2-13.7-4.5a13 13 0 0 0-4.3-2.9c-4.4 0-15-15.4-15.3-22.4-.1-2-.6-3.6-1.1-3.6q-.7-.1-.3-1.5.5-1.4-.3-2c-.6-.4-1-2.4-1-4.6s-.4-3.9-.8-3.9c-1.4 0-.9-26.5.6-28.3q1.2-1.5.3-2.1c-.5-.3-.7-1.6-.4-2.9.5-2.1.8-3 3.2-9.1.7-1.6 1-3.1.7-3.4s.7-2.8 2.1-5.6 2.8-5.7 2.9-6.5q.4-1.4 1.9-2.3a33 33 0 0 0 5-8.1c7.7-16.4 22.6-32 43.6-45.8a129 129 0 0 0 9.2-6.6c1.2-1.2 4.6-3.4 7.5-4.9a64 64 0 0 0 12.1-7.1c1-1.3 10.3-5.8 15.1-7.3 2.5-.8 5.4-1.9 6.5-2.6a131 131 0 0 1 13-4.9c6-2 11.2-3.9 11.5-4.2.8-.8-6 .7-10.7 2.4s-8.1 1.3-4.6-.5c1.2-.7 3.5-1.4 5-1.6 3.7-.5 7.9-2.2 8.8-3.6 1-1.7 7.6-4.2 13-5.1 2.8-.4 8.3-1.9 12.4-3.3s7.7-2.4 7.9-2.1q.6.4 1.8-.6a155 155 0 0 1 30.3-4.9c13.1-1.5 12.7-3.1-.7-2.7-6.2.2-11.5 0-11.7-.4a43 43 0 0 1 14.3-2.9q2-.1 2.2-1.1-.1-1-2.2-.6a77 77 0 0 1-10.3.8c-4.4.1-14.1 1.4-21.5 3l-19.5 4a47 47 0 0 0-9.5 2.9 40 40 0 0 1-9.2 2.9c-3.1.5-7.4 1.7-9.5 2.6l-11.3 4.2a290 290 0 0 0-50.2 25.3c-.7 0-9.7 5.8-16.3 10.5q-1.4.7-2.2.1-.6-.9.5-1.3c.7-.3 3.3-2.3 5.8-4.4s5.5-4.4 6.7-5l11.7-7.4c10-6.5 21.4-12.6 32.1-17l12.4-5.2a378 378 0 0 1 22.5-7.8 70 70 0 0 0 16.3-6.4c-.4-1.5 7.5-3.4 11.7-2.7q3.1.4 2.2-.3c-1.7-1 .7-2.1 4.1-2q3.1-.1.2.9-2.7 1.1 1 .7 2.8-.3 2.8-1.2c-.1-.6 1-1.2 2.3-1.3q2.3-.1 2 .7t2.2.3q2.8-.6.9-1-1.5-.4-1.2-1.3c.8-1.2-.8-1.1-9 .5-3.8.8-9.1 1.7-11.6 2s-8.1 1.5-12.4 2.7a39 39 0 0 1-8.1 1.6 201 201 0 0 1 39.6-10c.8-.3 3.1-.8 5-1.2l8.5-1.5c2.8-.5 10-1.4 16-2a105 105 0 0 0 16-2.5c8-.7 14.5-1.9 14.5-2.7q-.2-.9-2.7-.3c-1.6.4-5.6.6-9 .6a321 321 0 0 0-34.8 3c-4.9.6-10.7 1.1-12.8 1s-4.3.2-5 .6c-1.7 1-3.2 1.4-11.2 2.3-8.1 1-16.6 2.9-18 4.1-.5.5-2.5.9-4.5.9-2.1 0-5.1.7-6.8 1.5a18 18 0 0 1-6.4 1.8c-1.8.1-3.9.8-4.6 1.4-.7.7-2.2 1.3-3.2 1.3-1.1 0-3.5.8-5.5 1.7q-3.5 1.7-4.5.7-1.1-1 3.2-2.4c2.4-.8 5.2-1.9 6.3-2.6 1.1-.6 5.6-2.2 10-3.4l10.5-3.1c1.4-.5 9-2.5 17-4.4l17.5-4.4c5.4-1.6-2.1-1.2-9.5.5m-57 20.9c0 .4-6.7 3.5-7.6 3.5-1.6 0 .1-2 2.4-2.8 3-1.2 5.2-1.4 5.2-.7m-23.5 11-13.4 6.5c-1.5 0 9-7.1 11.3-7.6 1.5-.3 4.4-1.7 6.3-3 2-1.3 4.7-2.4 6.2-2.4q2.5 0-10.4 6.5m-14.5 7c0 .5-11.8 7.5-12.8 7.5-.4 0 1.1-1.5 3.3-3.4s4.4-3.2 5.1-2.9q1.2.3 1.9-.6c.6-1.1 2.5-1.5 2.5-.6M283.5 214c-1.6 1.1-3.4 2-4 2-1.2 0 4.6-3.8 6-3.9.6-.1-.3.8-2 1.9m64.3.1c-.5 1.4-9.4 4.9-12.4 4.9-1.1 0-2.9.9-3.9 2s-2.2 2-2.7 2-4.2 1.6-8.1 3.7c-15.4 7.8-19.6 9.5-18.3 7.4a3 3 0 0 1 2.2-1.1c.8 0 2-.5 2.7-1 5.5-4.8 13.8-9 30.7-15.6 9.5-3.7 10.3-3.9 9.8-2.3m-73.8 5.4a350 350 0 0 0-24.5 21.4 45 45 0 0 1-8.5 7.6c4.8-6.4 33-31.3 33-29m-.6 20.7a107 107 0 0 1-14.6 14.7c-1.3.6-3.2 2.4-4.3 4a55 55 0 0 1-10.5 11.5c0-.5 1.1-2.2 2.5-3.8s2.5-3.4 2.5-3.9c0-1.2 23-23.7 24.2-23.7q.8 0 .2 1.2m19.2 1.3c-1.6 1.4-3.1 2.3-3.4 2-.7-.6 3.8-4.5 5.2-4.5q.8.2-1.8 2.5m-10 6.9c-5.2 5.4-13 10.1-9.1 5.3 1.7-1.9 3.5-3.6 4.2-3.6q1.2-.2 2-1.4a12 12 0 0 1 5.4-3.7c.4 0-.8 1.5-2.5 3.4m-14.2 11.8c-1 1.3-3.4 3.6-5.3 5.3-3.8 3.2-3.5 2.7 4.3-6.1 1.9-2.3 2.8-1.5 1 .8M251 278.7c0 1-1.4 3.4-3.1 5.3-3 3.5-3 3.5-.2-1.7 3.1-5.8 3.3-6.1 3.3-3.6m-15.5 5.7c-1 1.4-2.2 2.6-2.7 2.6s0-1.4 1.2-3.1c2.6-3.6 3.9-3.2 1.5.5m-8.6 15.8q-2.1 4-2.7 2.9-.2-1.2.4-2c.5-.3 1.5-1.9 2.2-3.5q1.2-2.6 1.8-2.3c.3.3-.5 2.5-1.7 4.9m276.9-135.5c1.2.2 3 .2 4 0q1.2-.5-2.3-.4t-1.7.4M382 801c0 .6 10 1 28 1s28-.4 28-1-10-1-28-1-28 .4-28 1"/></svg>
+    <h1>Sedat Onat</h1>
+    <p class="lead" data-en="Apps and sites" data-tr="Uygulamalar ve siteler">Apps and sites</p>
+    <ul class="list">
+      <li><a href="https://www.tedarikzinciriportali.com/" target="_blank" rel="noopener"><b>TedarikZinciriPortali.com</b><span data-en="News, articles and analysis" data-tr="Haber, makale ve analiz">News, articles and analysis</span></a></li>
+      <li><a href="https://tzp.news/" target="_blank" rel="noopener"><b>TZP.news</b><span data-en="Supply chain news feed" data-tr="Tedarik zinciri haber akışı">Supply chain news feed</span></a></li>
+      <li><a href="https://apps.apple.com/app/tzp-news/id6767178018" target="_blank" rel="noopener"><b>TZP News</b><span data-en="TZP.news for iPhone" data-tr="TZP.news’in iPhone sürümü">TZP.news for iPhone</span></a></li>
+      <li><a href="https://tzp.academy/" target="_blank" rel="noopener"><b>TZP.academy</b><span data-en="Lessons, questions and exam prep" data-tr="Ders, soru ve sınav hazırlığı">Lessons, questions and exam prep</span></a></li>
+      <li><a href="https://tradeartery.com/" target="_blank" rel="noopener"><b>TradeArtery.com</b><span data-en="Global trade map" data-tr="Küresel ticaret haritası">Global trade map</span></a></li>
+      <li><a href="https://www.tedarikzinciriportali.com/sozluk" target="_blank" rel="noopener"><b data-en="Supply Chain Glossary" data-tr="Tedarik Zinciri Sözlüğü">Supply Chain Glossary</b><span data-en="Terms and explanations, in Turkish" data-tr="Terimler ve açıklamaları">Terms and explanations, in Turkish</span></a></li>
+      <li><a href="https://www.imeceos.app/" target="_blank" rel="noopener"><b>ImeceOS</b><span data-en="Open ERP for construction companies" data-tr="İnşaat firmaları için açık ERP">Open ERP for construction companies</span></a></li>
+      <li><a href="https://malzemekodu.com/" target="_blank" rel="noopener"><b>MalzemeKodu.com</b><span data-en="Shared material codes" data-tr="Ortak malzeme kodları">Shared material codes</span></a></li>
+      <li><a href="https://apps.apple.com/app/albumize/id6762205813" target="_blank" rel="noopener"><b>Albumize</b><span data-en="Photo organiser" data-tr="Fotoğraf düzenleyici">Photo organiser</span></a></li>
+      <li><a href="https://github.com/sedatonat/limitly" target="_blank" rel="noopener"><b>Limitly</b><span data-en="Claude and Codex limit tracker" data-tr="Claude ve Codex limit takibi">Claude and Codex limit tracker</span></a></li>
+      <li><a href="https://taakkul.com/" target="_blank" rel="noopener"><b>Taakkul</b><span data-en="Quran study platform" data-tr="Kur’an çalışma platformu">Quran study platform</span></a></li>
+      <li><a href="https://sedatonat.finance/" target="_blank" rel="noopener"><b>SedatOnat.finance</b><span data-en="Market notes" data-tr="Piyasa notları">Market notes</span></a></li>
+      <li><a href="https://sedatonat.photography/" target="_blank" rel="noopener"><b>SedatOnat.photography</b><span data-en="Photography portfolio" data-tr="Fotoğraf portfolyosu">Photography portfolio</span></a></li>
     </ul>
-
-    <div class="projects-foot">
-      <div>© <span id="year">2026</span> · Sedat Onat</div>
+    <div class="links">
       <a href="mailto:info@sedatonat.com">info@sedatonat.com</a>
+      <a href="https://github.com/sedatonat" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.sedatonat.com/" target="_blank" rel="noopener">sedatonat.com</a>
+      <button type="button" id="lang" lang="tr">Türkçe</button>
     </div>
-  </div>
-</section>
-</main>
-
+  </main>
+  <picture class="portrait">
+    <source type="image/avif" srcset="assets/ana-portre-640.avif 640w, assets/ana-portre-1280.avif 1280w, assets/ana-portre-1700.avif 1700w" sizes="(max-width:800px) 100vw, 47vw">
+    <img src="assets/ana-portre-1280.webp" srcset="assets/ana-portre-640.webp 640w, assets/ana-portre-1280.webp 1280w, assets/ana-portre-1700.webp 1700w" sizes="(max-width:800px) 100vw, 47vw" width="1700" height="1317" alt="Sedat Onat">
+  </picture>
+</div>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Sedat Onat",
   "url": "https://sedatonat.dev/",
+  "image": "https://sedatonat.dev/og.png",
   "email": "mailto:info@sedatonat.com",
   "jobTitle": "Procurement Manager",
-  "knowsAbout": ["Supply Chain Management", "Procurement", "ERP", "iOS", "Swift"],
+  "knowsAbout": [
+    "Supply Chain Management",
+    "Procurement",
+    "ERP",
+    "iOS"
+  ],
   "sameAs": [
     "https://github.com/sedatonat",
     "https://www.linkedin.com/in/sedatonat/",
-    "https://apps.apple.com/app/albumize/id6762205813",
-    "https://apps.apple.com/app/tzp-news/id6767178018",
-    "https://tzp.news",
-    "https://tzp.academy",
-    "https://tradeartery.com",
-    "https://sedatonat.finance",
-    "https://www.tedarikzinciriportali.com",
-    "https://www.erpnasilalinir.com",
     "https://www.sedatonat.com",
-    "https://www.sedatonat.photography"
+    "https://www.erpnasilalinir.com",
+    "https://www.tedarikzinciriportali.com/",
+    "https://tzp.news/",
+    "https://apps.apple.com/app/tzp-news/id6767178018",
+    "https://tzp.academy/",
+    "https://tradeartery.com/",
+    "https://www.imeceos.app/",
+    "https://malzemekodu.com/",
+    "https://apps.apple.com/app/albumize/id6762205813",
+    "https://taakkul.com/",
+    "https://sedatonat.finance/",
+    "https://sedatonat.photography/"
   ]
 }
 </script>
-
 <script>
 (function () {
   'use strict';
-
-  var yearEl = document.getElementById('year');
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-  /* ---------- language: EN default, TR on request ---------- */
-  var STORE_KEY = 'so-lang';
-  var toggle = document.getElementById('lang-toggle');
-
-  function stored() {
-    try { return localStorage.getItem(STORE_KEY); } catch (e) { return null; }
-  }
-  function remember(lang) {
-    try { localStorage.setItem(STORE_KEY, lang); } catch (e) {}
-  }
+  var KEY = 'so-lang', btn = document.getElementById('lang'), root = document.documentElement;
+  function saved() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function apply(lang) {
-    document.documentElement.lang = lang;
-    var attr = lang === 'tr' ? 'data-tr' : 'data-en';
-    var nodes = document.querySelectorAll('[data-en][data-tr]');
-    for (var i = 0; i < nodes.length; i++) {
-      var text = nodes[i].getAttribute(attr);
-      if (text !== null) nodes[i].innerHTML = text;
-    }
-    if (toggle) {
-      toggle.textContent = lang === 'tr' ? 'EN' : 'TR';
-      toggle.setAttribute('aria-label', lang === 'tr' ? 'Switch to English' : 'Türkçeye geç');
-    }
+    root.lang = lang;
+    document.title = lang === 'tr' ? 'Sedat Onat | Uygulamalar ve siteler' : 'Sedat Onat | Apps and sites';
+    document.querySelectorAll('[data-en]').forEach(function (n) { n.textContent = n.getAttribute('data-' + lang); });
+    btn.textContent = lang === 'tr' ? 'English' : 'Türkçe';
+    btn.lang = lang === 'tr' ? 'en' : 'tr';
   }
-
-  var initial = stored();
-  if (!initial) {
-    var nav = (navigator.language || '').toLowerCase();
-    initial = nav.indexOf('tr') === 0 ? 'tr' : 'en';
-  }
-  apply(initial);
-
-  if (toggle) {
-    toggle.addEventListener('click', function () {
-      var next = document.documentElement.lang === 'tr' ? 'en' : 'tr';
-      apply(next);
-      remember(next);
-    });
-  }
-
-  /* ---------- contact popover ---------- */
-  var link = document.getElementById('contact-link');
-  var pop = document.getElementById('contact-pop');
-  var copyBtn = document.getElementById('copy-email');
-  if (!link || !pop) return;
-
-  var email = 'info@sedatonat.com';
-  var toastEl = null;
-  var toastTimer = null;
-
-  function showToast(msg) {
-    if (!toastEl) {
-      toastEl = document.createElement('div');
-      toastEl.className = 'toast';
-      toastEl.setAttribute('role', 'status');
-      document.body.appendChild(toastEl);
-    }
-    toastEl.textContent = msg;
-    requestAnimationFrame(function () { toastEl.classList.add('show'); });
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
-  }
-
-  function close() {
-    pop.classList.remove('show');
-    link.setAttribute('aria-expanded', 'false');
-  }
-  function open() {
-    pop.classList.add('show');
-    link.setAttribute('aria-expanded', 'true');
-  }
-
-  link.addEventListener('click', function (e) {
-    e.preventDefault();
-    pop.classList.contains('show') ? close() : open();
+  var first = saved();
+  if (first !== 'tr' && first !== 'en') first = /^tr/i.test(navigator.language || '') ? 'tr' : 'en';
+  apply(first);
+  btn.addEventListener('click', function () {
+    var next = root.lang === 'tr' ? 'en' : 'tr';
+    apply(next);
+    try { localStorage.setItem(KEY, next); } catch (e) {}
   });
-
-  document.addEventListener('click', function (e) {
-    if (!e.target.closest('#contact-link') && !e.target.closest('#contact-pop')) close();
-  });
-
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && pop.classList.contains('show')) {
-      close();
-      link.focus();
-    }
-  });
-
-  if (copyBtn) {
-    copyBtn.addEventListener('click', function () {
-      var isTr = document.documentElement.lang === 'tr';
-      var done = function () { showToast(email + '  ·  ' + (isTr ? 'kopyalandı' : 'copied')); close(); };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(email).then(done, function () { showToast(email); close(); });
-      } else {
-        showToast(email);
-        close();
-      }
-    });
-  }
-
-  var popLinks = pop.querySelectorAll('a');
-  for (var j = 0; j < popLinks.length; j++) {
-    popLinks[j].addEventListener('click', function () { setTimeout(close, 100); });
-  }
 })();
 </script>
 </body>
