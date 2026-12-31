@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sedat Onat ǀ Apps &amp; Sites</title>
+<title>Sedat Onat ǀ Projects</title>
 <meta name="description" content="Apps and sites by Sedat Onat: supply chain news, a trade map, an open construction ERP, a photo organiser and more.">
 <meta name="author" content="Sedat Onat">
 <link rel="canonical" href="https://sedatonat.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sedat Onat">
-<meta property="og:title" content="Sedat Onat ǀ Apps &amp; Sites">
+<meta property="og:title" content="Sedat Onat ǀ Projects">
 <meta property="og:description" content="Apps and sites by Sedat Onat: supply chain news, a trade map, an open construction ERP, a photo organiser and more.">
 <meta property="og:url" content="https://sedatonat.dev/">
 <meta property="og:locale" content="en_US">
@@ -186,7 +186,7 @@ section:first-child li:nth-child(n){grid-area:auto}h2{font-size:17px}.list b{fon
     root.lang = lang;
     document.querySelectorAll('[data-en]').forEach(function (n) { n.textContent = n.getAttribute('data-' + lang); });
     document.querySelectorAll('[data-ten]').forEach(function (n) { n.title = n.getAttribute('data-t' + lang); });
-    document.title = lang === 'tr' ? 'Sedat Onat ǀ Uygulamalar ve siteler' : 'Sedat Onat ǀ Apps & Sites';
+    document.title = lang === 'tr' ? 'Sedat Onat ǀ Projeler' : 'Sedat Onat ǀ Projects';
     btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-l') === lang)); });
   }
   var first = saved();
